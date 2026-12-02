@@ -1,0 +1,51 @@
+:root {
+    --bg:#e9f3f5; --sf:#fff; --ink:#0b2b3a; --mut:#4d6b78;
+    --w:#0e7c9b; --w2:#bfe3ec; --rope:#f2b705; --err:#b3261e;
+    --ok:#17734a; --ln:#c5dbe2;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Bahnschrift","Segoe UI",system-ui,sans-serif; }
+header { background:var(--ink); color:var(--bg); padding:14px 16px; }
+.wrap { max-width:980px; margin:0 auto; }
+.top { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between; }
+.logo { font-size:28px; font-weight:700; letter-spacing:.02em; margin:0; }
+.logo small { display:block; font-size:13px; font-weight:400; opacity:.75; letter-spacing:0; }
+nav { background:var(--sf); border-bottom:1px solid var(--ln); }
+.nav-links { display:flex; gap:4px; padding:8px 16px; overflow-x:auto; }
+nav a { color:var(--mut); text-decoration:none; white-space:nowrap; padding:7px 12px; border-bottom:3px solid transparent; }
+nav a:hover { color:var(--ink); border-bottom-color:var(--rope); }
+main { padding:20px 16px 40px; }
+h2 { font-size:24px; margin:0 0 4px; }
+h3 { margin-top:0; }
+.lead { color:var(--mut); margin:0 0 18px; max-width:70ch; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:16px; }
+.card { background:var(--sf); border:1px solid var(--ln); border-radius:10px; padding:14px; }
+.heat h3 { margin:0; font-size:18px; display:flex; justify-content:space-between; gap:8px; }
+.meta { color:var(--mut); font-size:14px; margin:2px 0 10px; }
+.pool { border:2px solid var(--w); background:var(--w2); border-radius:4px; }
+.lane { display:flex; align-items:center; min-height:22px; font-size:13px; border-top:2px dashed var(--rope); padding:0 6px; gap:8px; }
+.lane:first-child { border-top:0; }
+.lane b { width:14px; color:var(--mut); font-weight:600; }
+.lane span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lane i { margin-left:auto; font-style:normal; font-variant-numeric:tabular-nums; font-weight:600; }
+.tag { font-size:13px; padding:1px 8px; border-radius:99px; border:1px solid var(--ln); }
+.tag.ok { color:var(--ok); border-color:var(--ok); }
+.tw { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--ln); white-space:nowrap; }
+th { color:var(--mut); font-weight:600; font-size:14px; }
+.form-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); align-items:end; }
+label { display:grid; gap:4px; font-size:14px; color:var(--mut); }
+input,select,textarea { width:100%; font:inherit; padding:8px; border:1px solid var(--ln); border-radius:6px; background:var(--bg); color:var(--ink); min-width:0; }
+.btn { font:inherit; cursor:pointer; border:1px solid transparent; border-radius:6px; padding:7px 12px; background:var(--w); color:#fff; font-weight:600; }
+.btn.alt { background:none; color:var(--w); border-color:var(--w); }
+:focus-visible { outline:3px solid var(--rope); outline-offset:2px; }
+.sec { margin-top:24px; }
+.empty { color:var(--mut); padding:16px 0; }
+.section-heading { margin:0 0 8px; }
+.field-error { color:var(--err); font-size:13px; }
+.message { padding:10px 14px; margin-bottom:16px; border-radius:8px; background:var(--w2); }
+.message.error { background:#f8d7da; color:#842029; }
+@media (prefers-color-scheme:dark) {
+    :root { --bg:#08202b; --sf:#0f2f3d; --ink:#e3f1f5; --mut:#92b3c0; --w:#4cc3e0; --w2:#13475a; --err:#ff8a80; --ok:#7be0a8; --ln:#1f4658; }
+}

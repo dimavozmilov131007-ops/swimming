@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Расписание заплывов — АшдваО{% endblock %}
+{% block content %}
+<h2>Расписание заплывов</h2>
+<p class="lead">Заплывы в одном корпусе не должны пересекаться по времени.</p>
+
+{% if heats %}
+<div class="grid">
+    {% for heat in heats %}
+    <article class="card heat">
+        <h3>
+            <span>{{ heat.start_time|time:"H:i" }}, {{ heat.distance }} м, {{ heat.style }}</span>
+            <span class="tag {% if heat.is_closed %}ok{% endif %}">
+                {% if heat.is_closed %}Закрыт{% else %}Идёт приём{% endif %}
+            </span>
+        </h3>
+        <p class="meta">
+            Корпус №{{ heat.corpus.corpus_number }},
+            {{ heat.corpus.address }},
+            бассейн {{ heat.corpus.pool_length }} м
+        </p>
+        <div class="pool" role="group" aria-label="Дорожки заплыва">
+            {% for lane in heat.lanes %}
+            <div class="lane">
+                <b>{{ lane.number }}</b>
+                <span>{{ lane.sportsman_name|default:"" }}</span>
+                {% if lane.time %}<i>{{ lane.time }}</i>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">Расписание пока не сформировано.</p>
+{% endif %}
+{% endblock %}

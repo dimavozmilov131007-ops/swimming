@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Команды — АшдваО{% endblock %}
+{% block content %}
+<h2>Мои команды</h2>
+<p class="lead">У каждой команды один тренер. Здесь отображаются команды, закреплённые за текущим тренером.</p>
+
+{% for team in teams %}
+<section class="card sec">
+    <h3 class="section-heading">«{{ team.name }}», {{ team.region }}</h3>
+    <div class="tw">
+        <table>
+            <thead>
+                <tr>
+                    <th>Спортсмен</th>
+                    <th>Пол</th>
+                    <th>Дата рождения</th>
+                    <th>Разряд</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sportsman in team.sportsmen.all %}
+                <tr>
+                    <td>{{ sportsman.surname }} {{ sportsman.first_name }}</td>
+                    <td>{{ sportsman.gender }}</td>
+                    <td>{{ sportsman.birth_date|date:"d.m.Y" }}</td>
+                    <td>{{ sportsman.rank }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty">В команде пока нет спортсменов.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% empty %}
+<p class="empty">У вас пока нет команд.</p>
+{% endfor %}
+
+<section class="sec">
+    <h2>Новая команда</h2>
+    <form class="card form-grid" method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            {{ field.label }}
+            {{ field }}
+            {% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}
+        </label>
+        {% endfor %}
+        <button class="btn" type="submit">Создать команду</button>
+    </form>
+</section>
+{% endblock %}

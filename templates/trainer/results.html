@@ -1,0 +1,29 @@
+{% extends "sportsman/results.html" %}
+{% block title %}Результаты команд — АшдваО{% endblock %}
+{% block content %}
+<h2>Результаты спортсменов моих команд</h2>
+<p class="lead">Здесь отображаются результаты спортсменов команд, закреплённых за вами.</p>
+{% if results %}
+<div class="card tw">
+    <table>
+        <thead>
+            <tr><th>Спортсмен</th><th>Команда</th><th>Заплыв</th><th>Дорожка</th><th>Итог</th><th>Сплит</th></tr>
+        </thead>
+        <tbody>
+        {% for result in results %}
+            <tr>
+                <td>{{ result.sportsman.surname }} {{ result.sportsman.first_name }}</td>
+                <td>{{ result.sportsman.team.name }}</td>
+                <td>{{ result.swim.distance }} м, {{ result.swim.style }}</td>
+                <td>{{ result.ordinal_number }}</td>
+                <td>{{ result.final_time }}</td>
+                <td>{{ result.split|default:"—" }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="empty">Результатов пока нет.</p>
+{% endif %}
+{% endblock %}

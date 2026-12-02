@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}АшдваО — учёт заплывов{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<header>
+    <div class="wrap top">
+        <h1 class="logo">АшдваО<small>Учёт заплывов соревнований</small></h1>
+    </div>
+</header>
+
+<nav aria-label="Основные разделы">
+    <div class="wrap nav-links">
+        <a href="{% url 'sportsman:schedule' %}">Расписание</a>
+        <a href="{% url 'sportsman:results' %}">Результаты</a>
+        <a href="{% url 'sportsman:register' %}">Регистрация</a>
+        <a href="{% url 'trainer:teams' %}">Команды</a>
+        <a href="{% url 'building:venues' %}">Корпуса и заплывы</a>
+        <a href="{% url 'building:protocol' %}">Протокол</a>
+    </div>
+</nav>
+
+<main>
+    <div class="wrap">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+</body>
+</html>

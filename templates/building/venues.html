@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Корпуса и заплывы — АшдваО{% endblock %}
+{% block content %}
+<h2>Корпуса и расписание</h2>
+<p class="lead">Организатор управляет корпусами и расписанием заплывов.</p>
+
+<section class="card">
+    <h3>Добавить корпус</h3>
+    <form class="form-grid" method="post" action="{% url 'building:create_corpus' %}">
+        {% csrf_token %}
+        {% for field in corpus_form %}
+        <label>{{ field.label }} {{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}</label>
+        {% endfor %}
+        <button class="btn alt" type="submit">Добавить корпус</button>
+    </form>
+</section>
+
+<section class="card sec">
+    <h3>Добавить заплыв</h3>
+    <form class="form-grid" method="post" action="{% url 'building:create_swim' %}">
+        {% csrf_token %}
+        {% for field in swim_form %}
+        <label>{{ field.label }} {{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}</label>
+        {% endfor %}
+        <button class="btn" type="submit">Добавить заплыв</button>
+    </form>
+</section>
+
+<section class="sec">
+    <h2>Существующие корпуса</h2>
+    {% for corpus in corpora %}
+    <article class="card sec">
+        <h3 class="section-heading">Корпус №{{ corpus.corpus_number }}</h3>
+        <p class="meta">{{ corpus.address }} · бассейн {{ corpus.pool_length }} м</p>
+        <p>Время работы: {{ corpus.working_hours|default:"Не указано" }}</p>
+    </article>
+    {% empty %}
+    <p class="empty">Корпуса пока не добавлены.</p>
+    {% endfor %}
+</section>
+{% endblock %}

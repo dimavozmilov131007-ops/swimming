@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Протокол заплыва — АшдваО{% endblock %}
+{% block content %}
+<h2>Протокол заплыва</h2>
+<p class="lead">Внесите результат спортсмена. Один спортсмен может иметь только один результат в конкретном заплыве.</p>
+
+{% if open_swims %}
+<form class="card form-grid" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+    <label>
+        {{ field.label }}
+        {{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}
+    </label>
+    {% endfor %}
+    <button class="btn" type="submit">Внести результат</button>
+</form>
+
+<section class="sec">
+    <h3>Открытые заплывы</h3>
+    <div class="card tw">
+        <table>
+            <thead><tr><th>Начало</th><th>Дистанция</th><th>Стиль</th><th>Корпус</th></tr></thead>
+            <tbody>
+            {% for swim in open_swims %}
+                <tr>
+                    <td>{{ swim.start_time|time:"H:i" }}</td>
+                    <td>{{ swim.distance }} м</td>
+                    <td>{{ swim.style }}</td>
+                    <td>№{{ swim.corpus.corpus_number }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% else %}
+<p class="empty">Открытых заплывов нет. Сначала добавьте заплыв в расписание.</p>
+{% endif %}
+{% endblock %}

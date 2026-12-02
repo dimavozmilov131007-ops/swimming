@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Регистрация спортсмена — АшдваО{% endblock %}
+{% block content %}
+<h2>Регистрация на соревнования</h2>
+<p class="lead">Для регистрации спортсмен должен быть привязан к существующей команде.</p>
+
+<form class="card form-grid" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+        <label>
+            {{ field.label }}
+            {{ field }}
+            {% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}
+        </label>
+    {% endfor %}
+    <button class="btn" type="submit">Зарегистрироваться</button>
+</form>
+
+{% if profile %}
+<section class="sec">
+    <h2>Мой профиль</h2>
+    <div class="card">
+        {{ profile.surname }} {{ profile.first_name }}
+        {% if profile.patronymic %}{{ profile.patronymic }}{% endif %},
+        {{ profile.gender }},
+        {{ profile.rank }},
+        команда «{{ profile.team.name }}»
+    </div>
+</section>
+{% endif %}
+{% endblock %}
